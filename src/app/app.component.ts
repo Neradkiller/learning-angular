@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { Producto } from './interfaces/product.interface';
 
 @Component({
   selector: 'app-root',

@@ -1,0 +1,34 @@
+<div *ngIf="hayError" class="alert alert-danger">
+  <p>Hubo un problema al cargar el producto. Intenta de nuevo más tarde.</p>
+  <a routerLink="/" class="btn">Volver al catálogo</a>
+</div>
+
+<div *ngIf="!producto && !hayError" class="loading-container">
+  <p>Cargando información del producto...</p>
+</div>
+
+<div *ngIf="producto" class="detail-container">
+  
+  <div class="product-image">
+    <img [src]="producto.image" [alt]="producto.title">
+  </div>
+
+  <div class="product-info">
+    <h2>{{ producto.title }}</h2>
+    <span class="category">{{ producto.category | uppercase }}</span>
+    
+    <p class="description">{{ producto.description }}</p>
+    
+    <div class="price-action">
+      <p class="price">{{ producto.price | currency:'EUR' }}</p>
+      
+      <button 
+        (click)="addToCart()" 
+        [disabled]="!producto" 
+        class="btn-primary">
+        Agregar al Carrito 🛒
+      </button>
+    </div>
+  </div>
+
+</div>

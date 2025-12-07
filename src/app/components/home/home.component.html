@@ -1,0 +1,6 @@
+  <div *ngFor="let producto of productos">
+    <app-product-card [product]="producto" (addToCart)="onAddToCart($event)"></app-product-card>
+  </div>
+  <div *ngIf="hayError">
+    <p>Hay un error al consultar los productos</p>
+  </div>

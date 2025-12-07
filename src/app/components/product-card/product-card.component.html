@@ -1,0 +1,12 @@
+<a [routerLink]="['/product/', product.id]">
+    <div class="card">
+        <img [src]="product.image" [alt]="product.title">
+        <h3>{{ product.title }}</h3>
+        <p>{{ product.price | currency:'VES' }}</p>
+    </div>
+</a>
+        <button 
+            (click)="add()"
+            class="btn-primary">
+        Agregar al Carrito 🛒
+      </button>
